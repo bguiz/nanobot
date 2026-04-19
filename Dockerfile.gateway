@@ -12,6 +12,9 @@ RUN apt-get update && \
     apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/*
 
+RUN curl -LsSf https://code.kimi.com/install.sh | bash && \
+    mkdir -p /root/.kimi/credentials
+
 WORKDIR /app
 
 # Install Python dependencies first (cached layer)
